@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 4 - Galería de Imágenes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Galería de Imágenes</h1>
+        
+        <div class="galeria">
+            <div class="imagen-principal">
+                <img id="imagenActual" src="" alt="Imagen actual">
+                <div class="overlay">
+                    <button class="btn-nav btn-anterior" onclick="imagenAnterior()">&lt;</button>
+                    <button class="btn-nav btn-siguiente" onclick="imagenSiguiente()">&gt;</button>
+                </div>
+            </div>
+            
+            <div class="info-imagen">
+                <h3 id="tituloImagen">Título de la imagen</h3>
+                <p id="descripcionImagen">Descripción de la imagen</p>
+                <div class="contador">
+                    <span id="imagenActualNum">1</span> de <span id="totalImagenes">5</span>
+                </div>
+            </div>
+            
+            <div class="controles">
+                <button class="btn btn-primary" onclick="iniciarSlideshow()">▶ Slideshow</button>
+                <button class="btn btn-secondary" onclick="detenerSlideshow()">⏸ Pausar</button>
+                <button class="btn btn-info" onclick="mostrarInfo()">ℹ Info</button>
+            </div>
+            
+            <div class="miniaturas">
+                <div id="contenedorMiniaturas"></div>
+            </div>
+        </div>
+        
+        <div class="configuracion">
+            <h3>Configuración</h3>
+            <div class="config-item">
+                <label for="velocidadSlideshow">Velocidad Slideshow (segundos):</label>
+                <input type="range" id="velocidadSlideshow" min="1" max="10" value="3">
+                <span id="valorVelocidad">3</span>
+            </div>
+            <div class="config-item">
+                <label>
+                    <input type="checkbox" id="autoLoop" checked>
+                    Repetir automáticamente
+                </label>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal para información -->    
+    <div id="modalInfo" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModal()">&times;</span>
+            <h2>Información de la Imagen</h2>
+            <div id="infoDetallada"></div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
